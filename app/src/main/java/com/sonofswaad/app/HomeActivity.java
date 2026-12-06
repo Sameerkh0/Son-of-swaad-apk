@@ -90,7 +90,9 @@ public class HomeActivity extends Activity {
             }
         });
 
-        webView.loadUrl("https://github.io");
+     String siteUrl = "https://" + "sameerkh0.github.io" + "/Yaarri-cafe-restaurant-/" + "index.html";
+        webView.loadUrl(siteUrl);
+        
     }
 
     public class GpsBridge {
