@@ -16,15 +16,126 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.5'
-      - name: Build GPS App
+      - name: Prepare Files
         run: |
           mkdir -p app/src/main/res/drawable
           mkdir -p app/src/main/java/com/sonofswaad/app
           cp logo.jpg app/src/main/res/drawable/logo.jpg
-          echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCI+CiAgICA8dXNlcy1wZXJtaXNzaW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLklOVEVSTkVUIiAvPgogICAgPHVzZXMtcGVybWlzc2lvbiBhbmRyb2lkOm5hbWU9ImFuZHJvaWQucGVybWlzc2lvbi5BQ0NFU1NfRklORV9MT0NBVElPTiIgLz4KICAgIDx1c2VzLXBlcm1pc3Npb24gYW5kcm9pZDpuYW1lPSJhbmRyb2lkLnBlcm1pc3Npb24uQUNDRVNTX0NPQVJTRV9MT0NBVElPTiIgLz4KICAgIDxhcHBsaWNhdGlvbiBhbmRyb2lkOmxhYmVsPSJTb24gb2YgU3dhYWQiIGFuZHJvaWQ6aWNvbj0iQGRyYXdhYmxlL2xvZ28iIGFuZHJvaWQ6dXNlc0NsZWFydGV4dFRyYWZmaWM9InRydWUiIGFuZHJvaWQ6dGhlbWU9IkBhbmRyb2lkOnN0eWxlL1RoZW1lLk5vVGl0bGVCYXIiPgogICAgICAgIDxhY3Rpdml0eSBhbmRyb2lkOm5hbWU9ImNvbS5zb25vZnN3YWFkLmFwcC5Ib21lQWN0aXZpdHkiIGFuZHJvaWQ6ZXhwb3J0ZWQ9InRydWUiPgogICAgICAgICAgICA8aW50ZW50LWZpbHRlcj4KICAgICAgICAgICAgICAgIDxhY3Rpb24gYW5kcm9pZDpuYW1lPSJhbmRyb2lkLmludGVudC5hY3Rpb24uTUFJTiIgLz4KICAgICAgICAgICAgICAgIDxjYXRlZ29yeSBhbmRyb2lkOm5hbWU9ImFuZHJvaWQuaW50ZW50LmNhdGVnb3J5LkxBVU5DSEVSIiAvPgogICAgICAgICAgICA8L2ludGVudC1maWx0ZXI+CiAgICAgICAgPC9hY3Rpdml0eT4KICAgIDwvYXBwbGljYXRpb24+CjwvbWFuaWZlc3Q+" | base64 -d > app/src/main/AndroidManifest.xml
-          echo "cGFja2FnZSBjb20uc29ub2Zzd2FhZC5hcHA7CgppbXBvcnQgYW5kcm9pZC5NYW5pZmVzdDsKaW1wb3J0IGFuZHJvaWQuYXBwLkFjdGl2aXR5OwppbXBvcnQgYW5kcm9pZC5jb250ZW50LkNvbnRleHQ7CmltcG9ydCBhbmRyb2lkLmNvbnRlbnQuSW50ZW50OwppbXBvcnQgYW5kcm9pZC5jb250ZW50LnBtLlBhY2thZ2VNYW5hZ2VyOwppbXBvcnQgYW5kcm9pZC5sb2NhdGlvbi5Mb2NhdGlvbjsKaW1wb3J0IGFuZHJvaWQubG9jYXRpb24uTG9jYXRpb25MaXN0ZW5lcjsKaW1wb3J0IGFuZHJvaWQubG9jYXRpb24uTG9jYXRpb25NYW5hZ2VyOwppbXBvcnQgYW5kcm9pZC5uZXQuVXJpOwppbXBvcnQgYW5kcm9pZC5vcy5CdWlsZDsKaW1wb3J0IGFuZHJvaWQub3MuQnVuZGxlOwppbXBvcnQgYW5kcm9pZC53ZWJraXQuR2VvbG9jYXRpb25QZXJtaXNzaW9uczsgCmltcG9ydCBhbmRyb2lkLndlYmtpdC5KYXZhc2NyaXB0SW50ZXJmYWNlOwppbXBvcnQgYW5kcm9pZC53ZWJraXQuV2ViQ2hyb21lQ2xpZW50OwppbXBvcnQgYW5kcm9pZC53ZWJraXQuV2ViUmVzb3VyY2VSZXF1ZXN0OwppbXBvcnQgYW5kcm9pZC53ZWJraXQuV2ViU2V0dGluZ3M7CmltcG9ydCBhbmRyb2lkLndlYmtpdC5XZWJWaWV3OwppbXBvcnQgYW5kcm9pZC53ZWJraXQuV2ViVmlld0NsaWVudDsKCnB1YmxpYyBjbGFzcyBIb21lQWN0aXZpdHkgZXh0ZW5kcyBBY3Rpdml0eSB7CiAgICBwcml2YXRlIFdlYlZpZXcgd2ViVmlldzsKICAgIHByaXZhdGUgZG91YmxlIGxhc3RMYXQgPSAwLjA7CiAgICBwcml2YXRlIGRvdWJsZSBsYXN0TG5nID0gMC4wOwoKICAgIEBPdmVycmlkZQogICAgcHJvdGVjdGVkIHZvaWQgb25DcmVhdGUoQnVuZGxlIHNhdmVkSW5zdGFuY2VTdGF0ZSkgewogICAgICAgIHN1cGVyLm9uQ3JlYXRlKHNhdmVkSW5zdGFuY2VTdGF0ZSk7CiAgICAgICAgaWYgKEJ1aWxkLlZFUlNJT04uU0RLX0lOVCA+PSBCdWlsZC5WRVJTSU9OX0NPREVTLk0pIHsKICAgICAgICAgICAgaWYgKGNoZWNrU2VsZlBlcm1pc3Npb24oTWFuaWZlc3QucGVybWlzc2lvbi5BQ0NFU1NfRklORV9MT0NBVElPTikgIT0gUGFja2FnZU1hbmFnZXIuUEVSTUlTU0lPTl9HUkFOVEVEKXsKICAgICAgICAgICAgICAgIHJlcXVlc3RQZXJtaXNzaW9ucyhuZXcgU3RyaW5nW117TWFuaWZlc3QucGVybWlzc2lvbi5BQ0NFU1NfRklORV9MT0NBVElPTiwgTWFuaWZlc3QucGVybWlzc2lvbi5BQ0NFU1NfQ09BUlNFX0xPQ0FUSU9OfSwgMTAwMSk7CiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgc3RhcnROYXRpdmVMb2NhdGlvbigpOwogICAgICAgIHdlYlZpZXcgPSBuZXcgV2ViVmlldyh0aGlzKTsKICAgICAgICBzZXRDb250ZW50Vmlldyh3ZWJWaWV3KTsKICAgICAgICBXZWJTZXR0aW5ncyBzZXR0aW5ncyA9IHdlYlZpZXcuZ2V0U2V0dGluZ3MoKTsKICAgICAgICBzZXR0aW5ncy5zZXRKYXZhU2NyaXB0RW5hYmxlZCh0cnVlKTsKICAgICAgICBzZXR0aW5ncy5zZXREb21TdG9yYWdlRW5hYmxlZCh0cnVlKTsKICAgICAgICBzZXR0aW5ncy5zZXRHZW9sb2NhdGlvbkVuYWJsZWQodHJ1ZSk7CiAgICAgICAgc2V0dGluZ3Muc2V0RGF0YWJhc2VFbmFibGVkKHRydWUpOwogICAgICAgIHdlYlZpZXcuYWRkSmF2YXNjcmlwdEludGVyZmFjZShuZXcgT2JqZWN0KCkgewogICAgICAgICAgICBAUmV0dXJuVmFsdWVOb3RVc2VkCiAgICAgICAgICAgIEBKYXZhc2NyaXB0SW50ZXJmYWNlCiAgICAgICAgICAgIHB1YmxpYyBTdHJpbmcgZ2V0TmF0aXZlQ29vcmRzKCkgewogICAgICAgICAgICAgICAgc3RhcnROYXRpdmVMb2NhdGlvbigpOwogICAgICAgICAgICAgICAgaWYgKGxhc3RMYXQgIT0gMC4wICYmIGxhc3RMbmcgIT0gMC4wKSByZXR1cm4gbGFzdExhdCArICIsIiArIGxhc3RMbmc7CiAgICAgICAgICAgICAgICByZXR1cm4gIiI7CiAgICAgICAgICAgIH0KICAgICAgICB9LCAiQW5kcm9pZE5hdGl2ZUdQUyIpOwogICAgICAgIHdlYlZpZXcuc2V0V2ViVmlld0NsaWVudChuZXcgV2ViVmlld0NsaWVudCgpIHsKICAgICAgICAgICAgQE92ZXJyaWRlCiAgICAgICAgICAgIHB1YmxpYyB2b2lkIG9uUGFnZUZpbmlzaGVkKFdlYlZpZXcgdmlldywgU3RyaW5nIHVybCkgewogICAgICAgICAgICAgICAgc3VwZXIub25QYWdlRmluaXNoZWQodmlldCwgdXJsKTsKICAgICAgICAgICAgICAgIFN0cmluZyBqcyA9ICJqYXZhc2NyaXB0OihmdW5jdGlvbigpe3ZhciBvPWdldExvY2F0aW9uO2dldExvY2F0aW9uPWZ1bmN0aW9uKCl7aWYod2luZG93LkFuZHJvaWROYXRpdmVHUFMpe3ZhciBjPUFuZHJvaWROYXRpdmVHUFMuZ2V0TmF0aXZlQ29vcmRzKCk7aWYoYyZjLmluZGV4T2YoJywnKT4wKXt2YXIgcD1jLnNwbGl0KCcsJyk7dXNlckxvY2F0aW9uTGluaz0naHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9tYXBzP3E9JytwWzBdKycsJytwWzFdO3ZhciBiPWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdsb2NCdG4nKTt2YXIgcz1kb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnbG9jU3RhdHVzJyk7aWYoYil7Yi5jbGFzc0xpc3QuYWRkKCdzYXZlZCcpO2IuaW5uZXJUZXh0PSfinIUgTG9jYXRpb24gQXR0YWNoZWQnO31pZihzKXtzLnN0eWxlLmNvbG9yPScjODFjNzg0JztzLmlubmVyVGV4dD0n4pyFIEV4YWN0IEdQUyBQaW4gQXR0YWNoZWQhJzt9cmV0dXJuO319aWYobykoKTt9fSkoKTsiOwogICAgICAgICAgICAgICAgd2ViVmlldy5sb2FkVXJsKGpzKTsKICAgICAgICAgICAgfQogICAgICAgICAgICBAT3ZlcnJpZGUKICAgICAgICAgICAgcHVibGljIGJvb2xlYW4gc2hvdWxkT3ZlcnJpZGVVcmxMb2FkaW5nKFdlYlZpZXcgdmlldywgV2ViUmVzb3VyY2VSZXF1ZXN0IHJlcXVlc3QpIHsKICAgICAgICAgICAgICAgIFN0cmluZyB1cmwgPSByZXF1ZXN0LmdldFVybCgpLnRvU3RyaW5nKCk7CiAgICAgICAgICAgICAgICBpZiAodXJsLnN0YXJ0c1dpdGgoIndoYXRzYXBwOiIpIHx8IHVybC5zdGFydHNXaXRoKCJ0ZWw6IikgfHwgdXJsLnN0YXJ0c1dpdGgoInVwaToiKSB8fCB1cmwuY29udGFpbnMoIndhLm1lIikgfHwgdXJsLmNvbnRhaW5zKCJnb29nbGUuY29tL21hcHMiKSkgewogICAgICAgICAgICAgICAgICAgIHRyeSB7IHN0YXJ0QWN0aXZpdHkobmV3IEludGVudChJbnRlbnQuQUNUSU9OX1ZJRVcsIFVyaS5wYXJzZSh1cmwpKSk7IHJldHVybiB0cnVlOyB9IGNhdGNoIChFeGNlcHRpb24gZSkgeyByZXR1cm4gZmFsc2U7IH0KICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgICAgICAgfQogICAgICAgIH0pOwogICAgICAgIHdlYlZpZXcuc2V0V2ViQ2hyb21lQ2xpZW50KG5ldyBXZWJDaHJvbWVDbGllbnQoKSB7CiAgICAgICAgICAgIEBPdmVycmlkZQogICAgICAgICAgICBwdWJsaWMgdm9pZCBvbkdlb2xvY2F0aW9uUGVybWlzc2lvbnNTaG93UHJvbXB0KFN0cmluZyBvcmlnaW4sIEdlb2xvY2F0aW9uUGVybWlzc2lvbnMuQ2FsbGJhY2sgY2FsbGJhY2spIHsKICAgICAgICAgICAgICAgIGNhbGxiYWNrLmludm9rZShvcmlnaW4sIHRydWUsIGZhbHNlKTsKICAgICAgICAgICAgfQogICAgICAgIH0pOwogICAgICAgIHdlYlZpZXcubG9hZFVybCgiaHR0cHM6Ly9zYW1lZXJraDAuZ2l0aHViLmlvL1lhYXJyaS1jYWZlLXJlc3RhdXJhbnQtL2luZGV4Lmh0bWwiKTsKICAgIH0KICAgIHByaXZhdGUgdm9pZCBzdGFydE5hdGl2ZUxvY2F0aW9uKCkgewogICAgICAgIHRyeSB7CiAgICAgICAgICAgIExvY2F0aW9uTWFuYWdlciBsbSA9IChMb2NhdGlvbk1hbmFnZXIpIGdldFN5c3RlbVNlcnZpY2UoQ29udGV4dC5MT0NBVElPTl9TRVJWSUNFKTsKICAgICAgICAgICAgaWYgKEJ1aWxkLlZFUlNJT04uU0RLX0lOVCA+PSBCdWlsZC5WRVJTSU9OX0NPREVTLk0gJiYgY2hlY2tTZWxmUGVybWlzc2lvbihNYW5pZmVzdC5wZXJtaXNzaW9uLkFDQ0VTU19GSU5FX0xPQ0FUSU9OKSAhPSBQYWNrYWdlTWFuYWdlci5QRVJNSVNTSU9OX0dSQU5URUQgJiYgY2hlY2tTZWxmUGVybWlzc2lvbihNYW5pZmVzdC5wZXJtaXNzaW9uLkFDQ0VTU19DT0FSU0VfTE9DQVRJT04pICE9IFBhY2thZ2VNYW5hZ2VyLlBFUk1JU1NJT05fR1JBTlRFRCkgcmV0dXJuOwogICAgICAgICAgICBMb2NhdGlvbiBsb2MgPSBsbS5nZXRMYXN0S25vd25Mb2NhdGlvbihMb2NhdGlvbk1hbmFnZXIuR1BTX1BST1ZJREVSKSApOwogICAgICAgICAgICBpZiAobG9jID09IG51bGwpIGxvYyA9IGxtLmdldExhc3RLbm93bkxvY2F0aW9uKExvY2F0aW9uTWFuYWdlci5ORVRXT1JLX1BST1ZJREVSKSApOwogICAgICAgICAgICBpZiAobG9jID09IG51bGwpIGxvYyA9IGxtLmdldExhc3RLbm93bkxvY2F0aW9uKExvY2F0aW9uTWFuYWdlci5QQVNTSVZFX1BST1ZJREVSKSApOwogICAgICAgICAgICBpZiAobG9jICE9IG51bGwpIHsKICAgICAgICAgICAgICAgIGxhc3RMYXQgPSBsb2MuZ2V0TGF0aXR1ZGUoKTsKICAgICAgICAgICAgICAgIGxhc3RMbmcgPSBsb2MuZ2V0TG9uZ2l0dWRlKCk7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgTG9jYXRpb25MaXN0ZW5lciBsaXN0ZW5lciA9IG5ldyBMb2NhdGlvbkxpc3RlbmVyKCkgewogICAgICAgICAgICAgICAgQE92ZXJyaWRlIHB1YmxpYyB2b2lkIG9uTG9jYXRpb25DaGFuZ2VkKExvY2F0aW9uIGxvY2F0aW9uKSB7IGlmIChsb2NhdGlvbiAhPSBudWxsKSB7IGxhc3RMYXQgPSBsb2NhdGlvbi5nZXRMYXRpdHVkZSgpOyBsYXN0TG5nID0gbG9jYXRpb24uZ2V0TG9uZ2l0dWRlKCk7IH0gfQogICAgICAgICAgICAgICAgQE92ZXJyaWRlIHB1YmxpYyB2b2lkIG9uU3RhdHVzQ2hhbmdlZChTdHJpbmcgcHJvdmlkZXIsIGludCBzdGF0dXMsIEJ1bmRsZSBleHRyYXMpIHt9CiAgICAgICAgICAgICAgICBAT3ZlcnJpZGUgcHVibGljIHZvaWQgb25Qcm92aWRlckVuYWJsZWQoU3RyaW5nIHByb3ZpZGVyKSB7fQogICAgICAgICAgICAgICAgQE92ZXJyaWRlIHB1YmxpYyB2b2lkIG9uUHJvdmlkZXJEaXNhYmxlZChTdHJpbmcgcHJvdmlkZXIpIHt9CiAgICAgICAgICAgIH07CiAgICAgICAgICAgIGlmIChsbS5pc1Byb3ZpZGVyRW5hYmxlZChMb2NhdGlvbk1hbmFnZXIuR1BTX1BST1ZJREVSKSkgbG0ucmVxdWVzdExvY2F0aW9uVXBkYXRlcyhMb2NhdGlvbk1hbmFnZXIuR1BTX1BST1ZJREVSLCAxMDAwLCAwLCBsaXN0ZW5lcik7CiAgICAgICAgICAgIGlmIChsbS5pc1Byb3ZpZGVyRW5hYmxlZChMb2NhdGlvbk1hbmFnZXIuTkVUV09SS19QUk9WSURFUikpIGxtLnJlcXVlc3RMb2NhdGlvblVwZGF0ZXMoTG9jYXRpb25NYW5hZ2VyLk5FVFdPUktfUFJPVklERVIsIDEwMDAsIDAsIGxpc3RlbmVyKTsKICAgICAgICB9IGNhdGNoIChFeGNlcHRpb24gZSkge30KICAgIH0KICAgIEBPdmVycmlkZQogICAgcHVibGljIHZvaWQgb25CYWNrUHJlc3NlZCgpIHsKICAgICAgICBpZiAod2ViVmlldyAhPSBudWxsICYmIHdlYlZpZXcuY2FuR29CYWNrKCkpIHsgd2ViVmlldy5nb0JhY2soKTsgfSBlbHNlIHsgc3VwZXIub25CYWNrUHJlc3NlZCgpOyB9CiAgICB9Cn0K" | base64 -d | grep -v "ReturnValueNotUsed" > app/src/main/java/com/sonofswaad/app/HomeActivity.java
+
+          cat << 'EOF' > app/src/main/java/com/sonofswaad/app/HomeActivity.java
+          package com.sonofswaad.app;
+
+          import android.Manifest;
+          import android.app.Activity;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.content.pm.PackageManager;
+          import android.location.Location;
+          import android.location.LocationListener;
+          import android.location.LocationManager;
+          import android.net.Uri;
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.webkit.GeolocationPermissions;
+          import android.webkit.JavascriptInterface;
+          import android.webkit.WebChromeClient;
+          import android.webkit.WebResourceRequest;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+
+          public class HomeActivity extends Activity {
+              private WebView webView;
+              private double lastLat = 0.0;
+              private double lastLng = 0.0;
+
+              @Override
+              protected void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  if (Build.VERSION.SDK_INT >= 23) {
+                      if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                          requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, 1001);
+                      }
+                  }
+                  startGPS();
+                  webView = new WebView(this);
+                  setContentView(webView);
+                  WebSettings s = webView.getSettings();
+                  s.setJavaScriptEnabled(true);
+                  s.setDomStorageEnabled(true);
+                  s.setGeolocationEnabled(true);
+                  s.setDatabaseEnabled(true);
+
+                  webView.addJavascriptInterface(new GpsBridge(), "AndroidNativeGPS");
+
+                  webView.setWebViewClient(new WebViewClient() {
+                      @Override
+                      public void onPageFinished(WebView view, String url) {
+                          super.onPageFinished(view, url);
+                          view.loadUrl("javascript:(function(){var o=window.getLocation;window.getLocation=function(){if(window.AndroidNativeGPS){var c=AndroidNativeGPS.getCoords();if(c&&c.indexOf(',')>0){var p=c.split(',');userLocationLink='https://google.com[0]+','+p[1];var b=document.getElementById('locBtn');var st=document.getElementById('locStatus');if(b){b.classList.add('saved');b.innerText='✅ Location Attached';}if(st){st.style.color='#81c784';st.innerText='✅ Exact GPS Pin Attached!';}return;}}if(o)o();};})();");
+                      }
+                      @Override
+                      public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
+                          String u = req.getUrl().toString();
+                          if (u.startsWith("whatsapp:") || u.startsWith("tel:") || u.startsWith("upi:") || u.contains("wa.me") || u.contains("https://google.com")) {
+                              try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); return true; } catch (Exception e) { return false; }
+                          }
+                          return false;
+                      }
+                  });
+
+                  webView.setWebChromeClient(new WebChromeClient() {
+                      @Override
+                      public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback cb) {
+                          cb.invoke(origin, true, false);
+                      }
+                  });
+
+                  webView.loadUrl("https://github.io");
+              }
+
+              public class GpsBridge {
+                  @JavascriptInterface
+                  public String getCoords() {
+                      startGPS();
+                      if (lastLat != 0.0 && lastLng != 0.0) return lastLat + "," + lastLng;
+                      return "";
+                  }
+              }
+
+              private void startGPS() {
+                  try {
+                      LocationManager lm = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
+                      if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) return;
+                      Location l = lm.getLastKnownLocation(LocationManager.GPS_PROVIDER);
+                      if (l == null) l = lm.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
+                      if (l == null) l = lm.getLastKnownLocation(LocationManager.PASSIVE_PROVIDER);
+                      if (l != null) { lastLat = l.getLatitude(); lastLng = l.getLongitude(); }
+                      LocationListener ll = new LocationListener() {
+                          public void onLocationChanged(Location loc) { if (loc != null) { lastLat = loc.getLatitude(); lastLng = loc.getLongitude(); } }
+                          public void onStatusChanged(String p, int st, Bundle ex) {}
+                          public void onProviderEnabled(String p) {}
+                          public void onProviderDisabled(String p) {}
+                      };
+                      if (lm.isProviderEnabled(LocationManager.GPS_PROVIDER)) lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, ll);
+                      if (lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) lm.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 1000, 0, ll);
+                  } catch (Exception e) {}
+              }
+
+              @Override
+              public void onBackPressed() {
+                  if (webView != null && webView.canGoBack()) webView.goBack();
+                  else super.onBackPressed();
+              }
+          }
+          EOF
+          sed -i 's/^          //' app/src/main/java/com/sonofswaad/app/HomeActivity.java
+
+      - name: Build APK
+        run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           gradle assembleDebug
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
