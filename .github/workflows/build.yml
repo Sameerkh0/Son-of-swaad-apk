@@ -16,16 +16,17 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.5'
-      - name: Generate Manifest & Build APK
+      - name: Build APK
         run: |
           python3 -c '
-          xml = """<?xml version="1.0" encoding="utf-8"?>
+          import xml.etree.ElementTree as ET
+          manifest = """<?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://android.com">
               <uses-permission android:name="android.permission.INTERNET" />
               <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
               <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-              <application android:allowBackup="true" android:label="Son of Swaad" android:usesCleartextTraffic="true" android:theme="@android:style/Theme.NoTitleBar">
-                  <activity android:name=".HomeActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">
+              <application android:label="Son of Swaad" android:usesCleartextTraffic="true" android:theme="@android:style/Theme.NoTitleBar">
+                  <activity android:name="com.sonofswaad.app.HomeActivity" android:exported="true">
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />
                           <category android:name="android.intent.category.LAUNCHER" />
@@ -33,10 +34,12 @@ jobs:
                   </activity>
               </application>
           </manifest>"""
-          open("app/src/main/AndroidManifest.xml", "w").write(xml)
+          with open("app/src/main/AndroidManifest.xml", "w") as f:
+              f.write(manifest.strip())
+          print(open("app/src/main/AndroidManifest.xml").read())
           '
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
-          gradle assembleDebug
+          gradle assembleDebug --stacktrace
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
